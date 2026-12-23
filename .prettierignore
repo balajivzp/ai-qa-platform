@@ -1,4 +1,7 @@
 dist
+dist-test
+# generated: npm run openapi
+openapi.json
 coverage
 .next
 node_modules

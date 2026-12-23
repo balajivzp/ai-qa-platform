@@ -1,9 +1,9 @@
 # Data model: AI QA Platform
 
-**Database:** SQLite and PostgreSQL `[confirmed: brief §6, 2026-12-22]`; versions chosen when the database is added `[inferred: not installed yet]`  **Last reviewed:** not yet reviewed
+**Database:** SQLite and PostgreSQL `[confirmed: brief §6, 2026-12-22]`; PostgreSQL 18 `[observed: compose.yaml]` and the SQLite built into Node.js 26 `[observed: apps/api/src/shared/db/sqlite.ts]`  **Last reviewed:** not yet reviewed
 
 ## 1. Entities
-Main tables only. `[inferred: proposed from the brief]` There are no migrations yet. `[observed: absent, searched project root and docs/]`
+Main tables only. `[inferred: proposed from the brief]` The only table so far is `migration_checksums`, which records what each applied migration contained. `[observed: apps/api/src/shared/db/migrations/0001-migration-checksums.ts]`
 
 ```mermaid
 erDiagram
@@ -70,7 +70,7 @@ erDiagram
 
 ## 3. Rules
 - **Ids:** UUIDv7 stored as text on both databases. `[inferred: portable and not guessable in sequence]`
-- **Times:** UTC; `timestamptz` on PostgreSQL, ISO 8601 text on SQLite. `[inferred: DATABASE.md §2.4; SQLite has no time type]`
+- **Times:** UTC to the millisecond; `timestamptz(3)` on PostgreSQL, ISO 8601 text on SQLite. `[observed: apps/api/src/shared/db/columns.ts]`
 - **Money:** whole millionths of a US dollar, because one AI call can cost less than a cent. `[inferred: DATABASE.md §2.3; budgets in brief §7 are in US$]`
 - **Price used:** saved with each AI call, so later price changes don't alter history. `[inferred: implements rule 9]`
 - **Approval:** belongs to one case version; an edit creates a new, unapproved version. `[inferred: implements REQ-5]`
@@ -84,7 +84,9 @@ erDiagram
 - **Deferred tables:** suites, tags, failure analysis and labels wait for their release. `[inferred: brief §7 release split]`
 
 ## 4. Migrations
-- One set of migrations through Kysely, run on both databases in CI. `[inferred: from trd.md §1, §6]`
+- One set of migrations through Kysely, tested on both databases `[observed: apps/api/src/shared/db/migrator.test.ts]`; not run in CI yet `[observed: absent, no git remote]`
+- All pending migrations apply or none do; an edited or missing applied migration is refused. `[observed: apps/api/src/shared/db/migrator.ts]`
+- They run only through `npm run db:migrate`. `[confirmed: requester, slice 1 spec, 2026-12-23]`
 - Every schema change is tier 3. `[inferred: DATABASE.md §1.3]`
 - A backup is taken before each upgrade. After a failure, restore it or apply a corrected migration. `[inferred: single local installation]`
 - Regular backups and restore tests: `[open]` Q21

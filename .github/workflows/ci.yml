@@ -1,6 +1,6 @@
 # CI gates for both apps (apps/api, apps/web). Combined from the orgdna 0.11.19 node and react workflows.
 # NODE.md 19.2, REACT.md 22.7. Branch protection requires only the last job, `ci`.
-# The PostgreSQL service and the migration step join when the database does (docs/plan.md, slice 1).
+# The tests apply every migration to an empty SQLite file and an empty PostgreSQL database.
 name: ci
 
 on:
@@ -21,6 +21,17 @@ jobs:
     timeout-minutes: 15
     env:
       CI: 'true' # random test order; `.only` fails the run
+    services:
+      postgres:
+        # Keep the same as in compose.yaml; a test compares them.
+        image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+        env:
+          POSTGRES_PASSWORD: postgres # made up, exists only for this job
+        ports:
+          - 127.0.0.1:54329:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s
+          --health-timeout 3s --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
