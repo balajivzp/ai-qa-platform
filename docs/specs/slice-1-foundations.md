@@ -67,6 +67,20 @@ Criteria 3 to 9 are tested on both databases.
 | Time and dates | Handled: stored in UTC. Display time zone: not applicable, no screens |
 | Scope and honesty | Assumed: PostgreSQL 18 and one machine. Not checked: Windows, Linux, speed at real volume |
 
+## Checked by breaking it
+On 2026-12-23 each guard below was broken on purpose in a temporary copy, and a test failed every time.
+
+| Guard broken | Test file that failed |
+|---|---|
+| Lock before migrating (SQLite); creating a missing file; read-only check | `sqlite.test.ts` |
+| Undo after a failed migration (SQLite); edited-migration check | `migrator.test.ts` |
+| Waiting-migration check; 2-second limit; lost-connection handling | `readiness.test.ts` |
+| Large-number check (PostgreSQL); text length; foreign keys (SQLite) | `values.test.ts` |
+| Local address only; closing kept-open connections on stop | `server.test.ts` |
+| Hidden error details; query string kept out of logs; body limit | `app.test.ts` |
+| Setting values kept out of messages | `config.test.ts` |
+| OpenAPI file matches the routes | `openapi.test.ts` |
+
 ## Known limits
 - Node's SQLite pauses the whole API while it waits for another writer, for up to 5 seconds.
 - There is no sign-in yet, so the API must not be opened to the network.

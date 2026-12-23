@@ -76,7 +76,7 @@ See `docs/security.md`. `[inferred: template pointer]`
 - A separation test on every project route proves that a non-member can neither read nor change its data. `[inferred: follows Q2]`
 - Data tests run on both SQLite and PostgreSQL. `[observed: apps/api/src/shared/db/values.test.ts]`
 - Release 1 is installed locally, so there is no deployment. `[confirmed: brief §6, 2026-12-22]`
-- CI files for GitHub exist `[observed: .github/workflows/]`; the git host is not confirmed and there is no remote. `[observed: absent, checked git remote]`
+- CI files for GitHub exist `[observed: .github/workflows/]`; the remote is on GitHub `[observed: git remote]`.
 
 ## 7. Gaps against the standard
 No product features exist, so gaps are not assessed yet; missing foundations are in `docs/plan.md` section 3. `[observed: apps/api/src, apps/web/src]`

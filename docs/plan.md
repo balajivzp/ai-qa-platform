@@ -46,11 +46,12 @@
 All part of slice 1 unless noted. `[inferred: enforce skill]`
 - [x] `CLAUDE.md` through `/orgdna:init-project` `[observed: CLAUDE.md]`
 - [x] First commit `[observed: git log, f4fd365]`
-- [ ] Remote and code owners file `[observed: absent, checked git remote and project root]`
+- [x] GitHub remote `[observed: git remote]`
+- [ ] Code owners file `[observed: absent, checked project root and .github/]`
 - [x] Fastify API, both databases, migrations and tests on both `[observed: apps/api/src]`
 - [x] Lint, types, tests at 80% and build pass locally `[observed: package.json]`
-- [ ] The same checks pass on GitHub `[observed: absent, no git remote]`
-- [ ] Tier 3 security checks and secret scan: files added `[observed: .github/workflows/security.yml, secret-scan.yml]`, clean in a local run `[observed: local scan run, 2026-12-23]`; not run on GitHub `[observed: absent, no git remote]`
+- [ ] The same checks pass on GitHub for slice 1 `[observed: absent, no CI run for its branch, 2026-12-23]`
+- [ ] Tier 3 security checks and secret scan: files added `[observed: .github/workflows/security.yml, secret-scan.yml]`, clean in a local run `[observed: local scan run, 2026-12-23]`; also run on GitHub `[observed: gh run list, 2026-12-23]`, not for slice 1 yet
 - [ ] Dependency test that keeps connectors, AI and browser code out of the core `[inferred: trd.md §2]`
 - [ ] UI check, turned on in slice 3 `[inferred: enforce skill]`
 - [ ] Smoke test against the local app `[inferred: SECURITY.md §9.8; there is no staging in release 1]`

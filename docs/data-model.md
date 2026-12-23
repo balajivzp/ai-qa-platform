@@ -84,7 +84,7 @@ erDiagram
 - **Deferred tables:** suites, tags, failure analysis and labels wait for their release. `[inferred: brief §7 release split]`
 
 ## 4. Migrations
-- One set of migrations through Kysely, tested on both databases `[observed: apps/api/src/shared/db/migrator.test.ts]`; not run in CI yet `[observed: absent, no git remote]`
+- One set of migrations through Kysely, tested on both databases `[observed: apps/api/src/shared/db/migrator.test.ts]`; not run in CI yet `[observed: absent, no CI run for the slice 1 branch, 2026-12-23]`
 - All pending migrations apply or none do; an edited or missing applied migration is refused. `[observed: apps/api/src/shared/db/migrator.ts]`
 - They run only through `npm run db:migrate`. `[confirmed: requester, slice 1 spec, 2026-12-23]`
 - Every schema change is tier 3. `[inferred: DATABASE.md §1.3]`

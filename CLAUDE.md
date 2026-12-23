@@ -71,7 +71,7 @@ Planned; see `docs/trd.md` section 2.
 - Branch names: `type/ticket-description` (proposed)
 - Commits: Conventional Commits (proposed)
 - Merge: squash (proposed)
-- Git host and CI: GitHub assumed; workflows are in `.github/`, but there is no remote and they have never run
+- Git host and CI: GitHub; workflows are in `.github/` and first ran on 2026-12-23, before slice 1 was merged
 - Ticket system: undecided
 - Code owners: the requester approved the slice 1 setup as a code owner; a second is still needed (Q1). `CODEOWNERS` waits for GitHub usernames.
 - Tier 3 areas: sign-in and roles, project access, AI gateway, browser worker, connectors, evidence and exports, retention, migrations (`apps/api/src/shared/db/`), CI (`.github/`). Later slices add the other paths.
@@ -101,7 +101,7 @@ Planned; see `docs/trd.md` section 2.
 
 ## Known debt and traps
 - `tooling/base` uses `@vitest/eslint-plugin`, not the orgdna standard's `eslint-plugin-vitest`, which has unfixed vulnerabilities. Keep this if the shared rules are updated.
-- The security scans ran clean locally on 2026-12-23. They have not run on GitHub.
+- The security scans ran clean on slice 1 locally on 2026-12-23. Slice 1 has not been through CI on GitHub yet.
 - SQLite and PostgreSQL differ in dates, locking and altering tables. Test data code on both. `sum()` of whole numbers is a number on SQLite but text on PostgreSQL.
 - Node's SQLite pauses the whole API while it waits for another writer, for up to 5 seconds.
 - There is no sign-in yet, so the API listens on `127.0.0.1` only. Keep it that way until slice 4.
