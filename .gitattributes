@@ -1,0 +1,27 @@
+# Implements GIT.md 12 (normalise line endings; mark binaries so git never diffs or converts them).
+* text=auto eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.avif binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.zip binary
+*.gz binary
+*.tgz binary
+*.mp4 binary
+*.mov binary
+
+# Generated lockfiles: collapse in diffs and never merge-conflict-resolve by hand
+package-lock.json -diff linguist-generated
+pnpm-lock.yaml -diff linguist-generated
+yarn.lock -diff linguist-generated

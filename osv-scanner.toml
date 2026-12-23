@@ -1,0 +1,7 @@
+# OSV-Scanner exceptions (SECURITY.md 9.3 and 9.8). An ignore needs a reason and an end date; the exceptions check fails when
+# one is missing or has passed. Example (delete when you add the first real one):
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-03-01
+# reason = "Not reachable: we do not call parse(); fix lands upstream in 2.4 (owner: team-x, ticket ORD-142)"

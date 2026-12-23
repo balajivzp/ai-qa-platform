@@ -1,0 +1,21 @@
+dist
+coverage
+.next
+node_modules
+package-lock.json
+pnpm-lock.yaml
+playwright-report
+test-results
+next-env.d.ts
+# copied by enforce/init.sh: the shared base and files that are not formatted with Prettier
+tooling
+CLAUDE.md
+.github
+.hadolint.yaml
+.trivyignore.yaml
+commitlint.config.mjs
+renovate.json
+semgrep/
+# project documents: written by hand, wide tables
+docs
+requirements.md

@@ -1,0 +1,15 @@
+{
+  "extends": "../../tooling/base/tsconfig.base.json",
+  "compilerOptions": {
+    // NODE 4.1 / 2.4: Node ESM output. The base's bundler-style resolution is wrong for code Node runs directly.
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "exactOptionalPropertyTypes": true, // NODE 4.1 (Should, new projects): turn off with a comment if a dependency's types break
+    "noEmit": true, // `npm run typecheck`; the build uses tsconfig.build.json
+    "allowImportingTsExtensions": true // vitest.config.ts imports ../base/vitest.base.ts
+  },
+  "include": ["src", "test", "*.ts"]
+}

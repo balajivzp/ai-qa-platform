@@ -1,0 +1,29 @@
+# Implements GIT.md 10.1 (hooks install automatically), 9.1 (secret scan pre-commit),
+# 4.1 (commit-msg check). CI re-checks all of it (10.2); hooks are only a speed-up.
+# Install once per clone:  pre-commit install --install-hooks && pre-commit install --hook-type commit-msg
+default_install_hook_types: [pre-commit, commit-msg]
+# Without this every hook also runs again at the commit-msg stage.
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        args: [--config=gitleaks.toml]
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1000]
+  - repo: https://github.com/alessandrojcm/commitlint-pre-commit-hook
+    rev: v9.27.0
+    hooks:
+      - id: commitlint
+        stages: [commit-msg]
+        # Rules live in commitlint.config.mjs and need no extra npm packages.
+        # Run 2026-12-03: a message "did stuff" is refused, "feat: add main" passes (commitlint reads the .mjs config).

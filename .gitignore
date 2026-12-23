@@ -1,0 +1,33 @@
+# Implements GIT.md 3.4 and 12. Merge into the stack's .gitignore (stack-specific entries live there).
+# Secrets and local environment (keep .env.example committed)
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+
+# Build output and dependencies (generic; stacks add their own)
+node_modules/
+dist/
+build/
+out/
+coverage/
+.next/
+__pycache__/
+*.pyc
+vendor/bundle/
+tmp/
+*.log
+
+# Editor and OS files (also put these in a global ignore file)
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Test output
+playwright-report/
+test-results/

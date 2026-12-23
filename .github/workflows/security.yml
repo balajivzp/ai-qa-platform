@@ -1,0 +1,94 @@
+# Implements SECURITY.md 9.1 to 9.3 and 9.8 with open-source tools only, the same for every stack.
+#   sast          Semgrep Community Edition engine + the house rules in semgrep/ (SECURITY.md 9.2). Fails on ERROR findings.
+#   dependencies  Trivy filesystem scan: known vulnerabilities in lockfiles at HIGH or CRITICAL when a fix exists, plus
+#                 misconfiguration in Dockerfiles, Terraform and Kubernetes files (SECURITY.md 9.3; DOCKER.md 8.7, 8.8).
+#   osv           OSV-Scanner on the lockfiles, nightly and on demand: a second vulnerability database (SECURITY.md 9.3).
+#   workflows     actionlint on the workflow files themselves (SECURITY.md 8.8).
+#   exceptions    every ignore carries a reason and has not expired (SECURITY.md 9.8).
+# Images are pinned as tag@digest like the gitleaks binary in secret-scan.yml. Renovate updates tag and digest together (the custom manager in renovate.json).
+# Require the checks `sast`, `dependencies`, `workflows` and `exceptions` in branch protection. Not yet run on GitHub.
+name: security
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SEMGREP_IMAGE: semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+  TRIVY_IMAGE: aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+  OSV_IMAGE: ghcr.io/google/osv-scanner:v2.8.0@sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e
+  ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+jobs:
+  sast:
+    name: sast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Semgrep with the house rules
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" \
+            semgrep scan --metrics=off --error --severity ERROR --config semgrep/ --sarif --output /src/semgrep.sarif .
+      - name: Show the findings that are not errors (warnings do not fail the build)
+        if: always()
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" \
+            semgrep scan --metrics=off --severity WARNING --config semgrep/ . || true
+
+  dependencies:
+    name: dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # --offline-scan: without it Trivy resolves Maven poms against Maven Central, which answers 429 (rate limit) and stops the scan
+      # (seen on three Java pilot apps). The cost: vulnerable dependencies declared in the pom are found, but ones that only appear
+      # through remote parent poms are not. OSV-Scanner (nightly) is the second source.
+      - name: Vulnerable dependencies (HIGH and CRITICAL with a fix) and misconfiguration
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src "$TRIVY_IMAGE" \
+            fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --offline-scan \
+            --ignorefile .trivyignore.yaml --skip-dirs node_modules,vendor,.git .
+
+  osv:
+    name: osv
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: OSV-Scanner on the lockfiles
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src "$OSV_IMAGE" \
+            scan source --recursive --config /src/osv-scanner.toml /src
+
+  workflows:
+    name: workflows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/src" -w /src "$ACTIONLINT_IMAGE" -color
+
+  exceptions:
+    name: exceptions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every ignore has a reason and has not expired
+        run: bash check-security-exceptions.sh

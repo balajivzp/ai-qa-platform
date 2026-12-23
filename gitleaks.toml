@@ -1,0 +1,13 @@
+# Implements GIT.md 9.1 (secret scanner in CI and pre-commit) and 3.4 (no secrets committed).
+# Extends the built-in gitleaks ruleset; only adds an allowlist.
+title = "OrgDNA gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Example env files hold fake values by design (GIT.md 9.1)"
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''(^|/)\.env\.sample$''',
+]

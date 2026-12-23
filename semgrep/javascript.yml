@@ -1,0 +1,98 @@
+rules:
+  - id: orgdna-js-sql-built-from-string
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: SQL built from a string with input in it. Use placeholders or the query builder (SECURITY.md 6.2, DATABASE.md 9).
+    metadata: {owasp: "A05:2025 Injection", cwe: "CWE-89"}
+    pattern-either:
+      - pattern: $DB.query(`...${...}...`, ...)
+      - pattern: $DB.query(<... "..." + $X ...>, ...)
+      - pattern: $DB.raw(`...${...}...`, ...)
+      - pattern: $DB.$M(`SELECT ...${...}...`)
+  - id: orgdna-js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval and new Function run input as code (SECURITY.md 6.2).
+    metadata: {owasp: "A05:2025 Injection", cwe: "CWE-95"}
+    patterns:
+      - pattern-either:
+          - pattern: eval($X)
+          - pattern: new Function(..., $X)
+      - pattern-not: eval("...")
+  - id: orgdna-js-command-from-string
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: A shell command built from a string. Use execFile with an argument array (SECURITY.md 6.2).
+    metadata: {owasp: "A05:2025 Injection", cwe: "CWE-78"}
+    pattern-either:
+      - pattern: $CP.exec(`...${...}...`, ...)
+      - pattern: $CP.execSync(`...${...}...`, ...)
+      - pattern: $CP.exec(<... "..." + $X ...>, ...)
+  - id: orgdna-js-insecure-random-secret
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Math.random is predictable. Use crypto.randomBytes or crypto.randomUUID for tokens, passwords and ids that must not be guessed (SECURITY.md 4.3).
+    metadata: {owasp: "A04:2025 Cryptographic Failures", cwe: "CWE-338"}
+    patterns:
+      - pattern-either:
+          - pattern: const $VAR = <... Math.random() ...>
+          - pattern: let $VAR = <... Math.random() ...>
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: (?i).*(token|secret|password|nonce|otp|apikey|session).*
+  - id: orgdna-js-tls-verify-off
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: TLS certificate verification turned off (SECURITY.md 4, 8).
+    metadata: {owasp: "A04:2025 Cryptographic Failures", cwe: "CWE-295"}
+    pattern-either:
+      - pattern: "{..., rejectUnauthorized: false, ...}"
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+  - id: orgdna-js-weak-hash
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: MD5 and SHA-1 are broken. Not for passwords, tokens or signatures (SECURITY.md 4.2).
+    metadata: {owasp: "A04:2025 Cryptographic Failures", cwe: "CWE-327"}
+    pattern-either:
+      - pattern: $C.createHash("md5")
+      - pattern: $C.createHash("sha1")
+  - id: orgdna-js-token-in-web-storage
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Session and refresh tokens live in HttpOnly cookies, never in localStorage or sessionStorage (SECURITY.md 4.3).
+    metadata: {owasp: "A07:2025 Authentication Failures", cwe: "CWE-922"}
+    patterns:
+      - pattern-either:
+          - pattern: localStorage.setItem($K, ...)
+          - pattern: sessionStorage.setItem($K, ...)
+      - metavariable-regex:
+          metavariable: $K
+          regex: (?i).*(token|jwt|session|secret|refresh).*
+  - id: orgdna-js-unescaped-html
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Raw HTML from a non-literal value is an XSS hole. Render text, or sanitise with a maintained library first (SECURITY.md 6.3).
+    metadata: {owasp: "A05:2025 Injection", cwe: "CWE-79"}
+    patterns:
+      - pattern-either:
+          - pattern: $E.innerHTML = $X
+          - pattern: $E.outerHTML = $X
+          - pattern: document.write($X)
+          - pattern: "<$TAG dangerouslySetInnerHTML={{__html: $X}} />"
+      - pattern-not: $E.innerHTML = "..."
+  - id: orgdna-js-cors-any-origin-with-credentials
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: CORS with a wildcard origin and credentials. Use an explicit allow-list (SECURITY.md 3.2, A02).
+    metadata: {owasp: "A02:2025 Security Misconfiguration", cwe: "CWE-942"}
+    pattern-either:
+      - pattern: 'cors({..., origin: "*", ..., credentials: true, ...})'
+      - pattern: 'cors({..., credentials: true, ..., origin: "*", ...})'
+  - id: orgdna-js-jwt-checks-off
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: JWT verification weakened (no algorithm list, expiry ignored, or alg none) (SECURITY.md 4.3).
+    metadata: {owasp: "A07:2025 Authentication Failures", cwe: "CWE-347"}
+    pattern-either:
+      - pattern: '$J.verify($T, $S, {..., ignoreExpiration: true, ...})'
+      - pattern: '$J.verify($T, $S, {..., algorithms: [..., "none", ...], ...})'

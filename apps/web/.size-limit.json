@@ -1,0 +1,8 @@
+[
+  {
+    "name": "app (gzip)",
+    "path": "dist/assets/*.js",
+    "limit": "170 kB",
+    "gzip": true
+  }
+]

@@ -1,0 +1,8 @@
+# Files Semgrep does not scan (SECURITY.md 9.2). Keep this short: a scanner that skips the code is worse than none.
+semgrep/
+node_modules/
+vendor/
+dist/
+build/
+coverage/
+*.min.js

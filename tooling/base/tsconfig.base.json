@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "compilerOptions": {
+    // REACT 3.1 / NODE 4.1 / NESTJS 4.1: strict plus the four flags the guidelines name (Must).
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true, // NODE 4.1 (Must); harmless elsewhere.
+
+    // REACT 3.6 / NODE 4.8: import type. consistent-type-imports (ESLint) is the second enforcer.
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    // REACT 3.5 / NESTJS 4.5: no enums, no parameter properties. NestJS (decorators) turns this off.
+    "erasableSyntaxOnly": true,
+
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true
+  }
+}

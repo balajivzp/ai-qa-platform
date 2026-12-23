@@ -1,0 +1,29 @@
+# Implements GIT.md 3.4 (lockfiles stay current) and the supply-chain rules in NODE.md / VUE.md.
+# Alternative to renovate.json: use ONE of the two, not both.
+# Add one block per ecosystem the repo uses: npm, bundler, pip, gomod, github-actions, docker.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions:
+        update-types: [minor, patch]

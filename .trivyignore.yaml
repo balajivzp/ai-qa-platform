@@ -1,0 +1,9 @@
+# Trivy exceptions (SECURITY.md 9.3 and 9.8; DOCKER.md 8.8). An exception needs a statement and an expiry date within 90 days;
+# the exceptions check fails when one is missing or has passed. Example (delete when you add the first real one):
+#
+# vulnerabilities:
+#   - id: CVE-2026-00000
+#     paths:
+#       - "package-lock.json"
+#     statement: "Not reachable: we do not call the vulnerable function. Owner: team-x. Ticket ORD-142."
+#     expired_at: 2027-03-01
