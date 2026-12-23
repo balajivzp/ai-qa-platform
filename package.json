@@ -22,6 +22,6 @@
     "e2e": "npm run e2e -w apps/web"
   },
   "devDependencies": {
-    "prettier": "3.10.1"
+    "prettier": "3.10.3"
   }
 }
