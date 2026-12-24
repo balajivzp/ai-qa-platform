@@ -1,0 +1,17 @@
+# PostgreSQL for the tests only: made-up password, nothing kept, reachable only from this machine.
+# Keep the image the same as in .github/workflows/ci.yml; a test compares them.
+name: ai-qa-platform-test
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '127.0.0.1:54329:5432'
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres']
+      interval: 1s
+      timeout: 3s
+      retries: 30

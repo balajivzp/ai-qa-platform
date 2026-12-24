@@ -142,4 +142,4 @@ export function nodeConfig({ tsconfigRootDir, ignores = [], srcDir = 'src' }) {
   ])
 }
 
-export default nodeConfig({ tsconfigRootDir: import.meta.dirname })
+export default nodeConfig({ tsconfigRootDir: import.meta.dirname, ignores: ['dist-test/**'] })

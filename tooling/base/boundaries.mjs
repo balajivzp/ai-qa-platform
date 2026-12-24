@@ -69,6 +69,7 @@ export function boundaryBlock({ tsconfigRootDir, zones }) {
 /** Database clients and ORMs (NODE 8.1, NESTJS 3.10, NEXTJS 14.3). Extend with the project's driver. */
 export const DB_CLIENTS = [
   'pg',
+  'node:sqlite',
   'postgres',
   'mysql2',
   'mongodb',

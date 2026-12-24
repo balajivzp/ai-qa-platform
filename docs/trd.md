@@ -8,8 +8,8 @@ TypeScript, Node and React are preferred `[confirmed: brief §6, 2026-12-22]`; a
 | Part | Choice | Source |
 |---|---|---|
 | Runtime, language | Node.js Active LTS (26), strict TypeScript | `[inferred: default of NODE.md]` |
-| API | Fastify, Zod validation, OpenAPI file | `[inferred: default of NODE.md]` |
-| Database access | Kysely, with migrations | `[inferred: NODE.md allows Kysely or Drizzle; to be proven on both databases]` |
+| API | Fastify, Zod validation, OpenAPI file | `[observed: apps/api/package.json, apps/api/openapi.json]` |
+| Database access | Kysely, with migrations | `[observed: apps/api/src/shared/db/]` |
 | Database | SQLite and PostgreSQL | `[confirmed: brief §6, 2026-12-22]` |
 | Web app | Vite with React, TanStack Router and Query, React Hook Form, Tailwind CSS | `[inferred: default of REACT.md for an app with a separate API]` |
 | Browser executor | Playwright-driven Chromium, behind a plug-in | `[inferred: the brief already names Playwright for automation]` |
@@ -74,9 +74,9 @@ See `docs/security.md`. `[inferred: template pointer]`
 ## 6. Delivery
 - CI runs lint, types, tests (at least 80% coverage), build, security and secret scans. `[inferred: CHEATSHEET.md, SECURITY.md §9.8]`
 - A separation test on every project route proves that a non-member can neither read nor change its data. `[inferred: follows Q2]`
-- Data tests run on both SQLite and PostgreSQL. `[inferred: both are required and behave differently]`
+- Data tests run on both SQLite and PostgreSQL. `[observed: apps/api/src/shared/db/values.test.ts]`
 - Release 1 is installed locally, so there is no deployment. `[confirmed: brief §6, 2026-12-22]`
-- CI files for GitHub exist `[observed: .github/workflows/]`; the git host is not confirmed and there is no remote. `[observed: absent, checked git remote]`
+- CI files for GitHub exist `[observed: .github/workflows/]`; the remote is on GitHub `[observed: git remote]`.
 
 ## 7. Gaps against the standard
-Only starter apps exist, so gaps are not assessed yet; missing foundations are in `docs/plan.md` section 3. `[observed: apps/api/src, apps/web/src]`
+No product features exist, so gaps are not assessed yet; missing foundations are in `docs/plan.md` section 3. `[observed: apps/api/src, apps/web/src]`

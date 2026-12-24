@@ -16,7 +16,7 @@
 | Audit log | Internal, ids and counts only | Database | Admins | `[open]` Q9 | content `[confirmed: brief REQ-20, 2026-12-22]`; readers `[inferred]` |
 
 ## 2. Threat model
-All controls are planned; only starter apps exist. `[observed: apps/api/src, apps/web/src]`
+All controls are planned; only the API base and a starter web page exist. `[observed: apps/api/src, apps/web/src]`
 
 | Asset | Entry point | Threat | Planned control | Remaining gap | Source |
 |---|---|---|---|---|---|

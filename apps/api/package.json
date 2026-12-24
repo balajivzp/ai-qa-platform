@@ -8,16 +8,19 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "start": "node dist/server.js",
+    "start": "node --env-file-if-exists=../../.env dist/server.js",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:migrate": "node --env-file-if-exists=../../.env dist/migrate.js",
+    "openapi": "vitest run test/openapi.test.ts --update"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
     "@eslint/js": "9.39.5",
     "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/eslint-plugin": "1.6.28",
     "eslint": "9.39.5",
@@ -30,5 +33,14 @@
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fastify/swagger": "9.10.0",
+    "@fastify/type-provider-zod": "1.0.4",
+    "fastify": "5.12.10",
+    "kysely": "0.29.10",
+    "openapi-types": "12.1.3",
+    "pg": "8.23.1",
+    "zod": "4.6.7"
   }
 }

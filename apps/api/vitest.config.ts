@@ -3,8 +3,7 @@ import { defineConfig, mergeConfig } from 'vitest/config'
 import { baseVitest } from '../../tooling/base/vitest.base.ts'
 
 // NODE 17: Vitest in the node environment. Integration tests use a REAL database (NODE 17.3): start one with
-// Testcontainers or a Docker Compose service, run the real migrations in globalSetup, and isolate each test
-// (rollback transaction or truncate). Do not use an in-memory fake of a different engine.
+// `npm run db:test:start`. Each test gets its own empty database.
 export default mergeConfig(
   baseVitest,
   defineConfig({
@@ -12,7 +11,7 @@ export default mergeConfig(
       environment: 'node',
       include: ['src/**/*.{test,spec}.ts', 'test/**/*.{test,spec}.ts'],
       setupFiles: ['./test/setup.ts'],
-      // globalSetup: ['./test/global-setup.ts'], // start the database container + run migrations (NODE 17.3, 19.2 item 9)
+      globalSetup: ['./test/global-setup.ts'], // checks PostgreSQL and builds the commands (NODE 17.3)
       // NODE 17.2: close what you open (app, pool, queue); a run that never exits has an open handle.
       teardownTimeout: 10_000,
     },

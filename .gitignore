@@ -10,6 +10,7 @@
 # Build output and dependencies (generic; stacks add their own)
 node_modules/
 dist/
+dist-test/
 build/
 out/
 coverage/
@@ -31,3 +32,6 @@ Thumbs.db
 # Test output
 playwright-report/
 test-results/
+
+# Local database files
+/data/
